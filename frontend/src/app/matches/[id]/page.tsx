@@ -49,6 +49,8 @@ import { parseContractError } from "@/lib/errors";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { useTxToast } from "@/components/shared/TxToast";
 import { useT, useLang } from "@/lib/i18n";
+import { PolymarketProbabilityCard } from "@/components/polymarket/PolymarketProbabilityCard";
+import { usePolymarketMarkets } from "@/hooks/usePolymarketMarkets";
 import { parseUnits } from "viem";
 
 export default function MatchDetailPage() {
@@ -74,6 +76,10 @@ export default function MatchDetailPage() {
 
   const now = BigInt(Math.floor(Date.now() / 1000));
   const deadlinePassed = match.status === MatchStatus.Open && match.deadline > 0n && now >= match.deadline;
+  const homeName = translateName(decodeTeamName(match.homeTeam), lang);
+  const awayName = translateName(decodeTeamName(match.awayTeam), lang);
+  const polymarketQuery = `${homeName} ${awayName} World Cup`;
+  const { data: polymarketData, loading: polymarketLoading, error: polymarketError } = usePolymarketMarkets(matchId, polymarketQuery);
 
   return (
     <div className="space-y-6 max-w-2xl mx-auto">
@@ -109,6 +115,8 @@ export default function MatchDetailPage() {
           allowDraw={match.allowDraw !== false}
         />
       )}
+
+      <PolymarketProbabilityCard markets={polymarketData?.markets ?? []} loading={polymarketLoading} error={polymarketError} />
 
       {match.status === MatchStatus.Open && !deadlinePassed && isConnected && (
         <BettingPanel key={`bet-${address}`} matchId={matchId} minBet={match.minBet} maxBet={match.maxBet} paused={paused as boolean} homeTeam={match.homeTeam} awayTeam={match.awayTeam} allowDraw={match.allowDraw !== false} />
