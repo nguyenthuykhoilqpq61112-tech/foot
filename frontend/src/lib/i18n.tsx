@@ -126,6 +126,16 @@ const dict: Record<Lang, Record<string, string>> = {
     "bet.existingBetHint": "选择相同选项：本次金额会累加到已有投注 · 选择不同选项：以本次输入的金额作为新投注额，与原投注的差额自动多退少补",
     "bet.noWinnerHint": "风险提示：若最终结果无人猜中，整个奖池将全部归平台所有，不会退回。",
 
+
+    // Polymarket
+    "polymarket.title": "Polymarket 市场参考",
+    "polymarket.subtitle": "外部预测市场隐含概率",
+    "polymarket.view": "查看 →",
+    "polymarket.liquidity": "流动性",
+    "polymarket.volume": "成交量",
+    "polymarket.error": "暂时无法加载 Polymarket 数据",
+    "polymarket.disclaimer": "Polymarket 概率仅为外部预测市场价格换算结果，仅供参考；本站竞猜奖励仍按链上奖池和智能合约规则分配，不按 Polymarket 概率赔付。",
+
     // 领奖
     "claim.reward": "领取奖励",
     "claim.confirm": "确认领取",
@@ -726,6 +736,16 @@ const dict: Record<Lang, Record<string, string>> = {
     "errors.deadlineFuture": "Deadline must be in the future",
     "errors.userRejected": "Transaction cancelled",
     "errors.insufficientGas": "Insufficient gas fees",
+
+
+    // Polymarket
+    "polymarket.title": "Polymarket Market Reference",
+    "polymarket.subtitle": "External prediction market implied probabilities",
+    "polymarket.view": "View →",
+    "polymarket.liquidity": "Liquidity",
+    "polymarket.volume": "Volume",
+    "polymarket.error": "Polymarket data is temporarily unavailable",
+    "polymarket.disclaimer": "Polymarket probabilities are derived from external prediction market prices for reference only. Rewards on this site are still calculated by the on-chain pool and smart contract rules, not by Polymarket probabilities.",
 
     // Leaderboard
     "leaderboard.title": "Leaderboard",
